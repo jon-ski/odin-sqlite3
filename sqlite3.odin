@@ -138,3 +138,31 @@ column_type :: proc(stmt: ^stmt, col: i32) -> i32 {
 	return db.sqlite3_column_type(stmt, col)
 }
 
+// alias bindings' sentinels — don't redefine
+STATIC: db.Destructor = db.SQLITE_STATIC // sqlite won't copy; caller owns lifetime
+TRANSIENT: db.Destructor = db.SQLITE_TRANSIENT // sqlite copies now; safe for temp buffers
+
+bind_text :: proc(stmt: ^stmt, idx: i32, val: string, del := TRANSIENT) -> result_code {
+	return result_code(db.sqlite3_bind_text(stmt, idx, cstring(raw_data(val)), i32(len(val)), del))
+}
+
+bind_blob :: proc(stmt: ^stmt, idx: i32, val: []byte, del := TRANSIENT) -> result_code {
+	return result_code(db.sqlite3_bind_blob(stmt, idx, raw_data(val), i32(len(val)), del))
+}
+
+bind_int :: proc(stmt: ^stmt, idx: i32, val: i32) -> result_code {
+	return result_code(db.sqlite3_bind_int(stmt, idx, val))
+}
+
+bind_int64 :: proc(stmt: ^stmt, idx: i32, val: i64) -> result_code {
+	return result_code(db.sqlite3_bind_int64(stmt, idx, val))
+}
+
+bind_f64 :: proc(stmt: ^stmt, idx: i32, val: f64) -> result_code {
+	return result_code(db.sqlite3_bind_double(stmt, idx, val))
+}
+
+bind_null :: proc(stmt: ^stmt, idx: i32) -> result_code {
+	return result_code(db.sqlite3_bind_null(stmt, idx))
+}
+
