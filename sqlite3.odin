@@ -166,3 +166,7 @@ bind_null :: proc(stmt: ^stmt, idx: i32) -> result_code {
 	return result_code(db.sqlite3_bind_null(stmt, idx))
 }
 
+changes :: proc(conn: ^conn) -> result_code {
+	return result_code(db.sqlite3_changes(conn))
+}
+
