@@ -170,3 +170,27 @@ changes :: proc(conn: ^conn) -> i32 {
 	return db.sqlite3_changes(conn)
 }
 
+// SQLite-owned cstring, valid until the statement is finalized or
+// re-prepared. Do not free.
+column_name :: proc(stmt: ^stmt, col: i32) -> cstring {
+	return db.sqlite3_column_name(stmt, col)
+}
+
+column_double :: proc(stmt: ^stmt, col: i32) -> f64 {
+	return db.sqlite3_column_double(stmt, col)
+}
+
+// SQLite-owned pointer, invalidated by the next step/reset/finalize.
+// Pair with column_bytes for the length.
+column_blob :: proc(stmt: ^stmt, col: i32) -> rawptr {
+	return db.sqlite3_column_blob(stmt, col)
+}
+
+last_insert_rowid :: proc(conn: ^conn) -> i64 {
+	return db.sqlite3_last_insert_rowid(conn)
+}
+
+bind_parameter_count :: proc(stmt: ^stmt) -> i32 {
+	return db.sqlite3_bind_parameter_count(stmt)
+}
+

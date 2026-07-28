@@ -180,6 +180,7 @@ foreign lib {
 	sqlite3_column_bytes :: proc(stmt: ^sqlite3_stmt, iCol: i32) -> i32 ---
 	sqlite3_column_bytes16 :: proc(stmt: ^sqlite3_stmt, iCol: i32) -> i32 ---
 	sqlite3_column_type :: proc(stmt: ^sqlite3_stmt, iCol: i32) -> i32 ---
+	sqlite3_column_name :: proc(stmt: ^sqlite3_stmt, iCol: i32) -> cstring ---
 
 	sqlite3_bind_blob :: proc(stmt: ^sqlite3_stmt, idx: i32, val: rawptr, n: i32, del: Destructor) -> i32 ---
 	sqlite3_bind_blob64 :: proc(stmt: ^sqlite3_stmt, idx: i32, val: rawptr, n: u64, del: Destructor) -> i32 ---
@@ -194,7 +195,10 @@ foreign lib {
 	sqlite3_bind_pointer :: proc(stmt: ^sqlite3_stmt, idx: i32, ptr: rawptr, type: cstring, del: Destructor) -> i32 ---
 	sqlite3_bind_zeroblob :: proc(stmt: ^sqlite3_stmt, idx: i32, n: i32) -> i32 ---
 	sqlite3_bind_zeroblob64 :: proc(stmt: ^sqlite3_stmt, idx: i32, n: u64) -> i32 ---
+	sqlite3_bind_parameter_count :: proc(stmt: ^sqlite3_stmt) -> i32 ---
 
 	sqlite3_changes :: proc(db: ^sqlite3) -> i32 ---
+
+	sqlite3_last_insert_rowid :: proc(db: ^sqlite3) -> i64 ---
 }
 
